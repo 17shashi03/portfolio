@@ -114,7 +114,6 @@ dialog p{margin:6px 0 0;color:var(--muted);font-size:.9rem}
 .btn.primary{border-color:var(--fill)}
 .t2{color:#fff}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 58%,color-mix(in srgb,var(--accent) 22%,transparent) 58.2%,color-mix(in srgb,var(--accent) 22%,transparent) 59.4%,transparent 59.6%)}
-h2::before{content:attr(data-jp);display:block;font:700 .75rem "Noto Sans JP",sans-serif;letter-spacing:.4em;color:var(--accent);margin-bottom:.5em}
 .chips li{border-left:3px solid var(--accent)}
 .hero .muted:first-child{letter-spacing:.04em}
 .term .s{color:#a8c8ff}
