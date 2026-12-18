@@ -94,7 +94,7 @@ $$(".shots img").forEach(i => i.addEventListener("click", () => openPreview(i.cu
 
 // Scroll reveal for cards
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });
-$$(".panel,.proj,.cert,blockquote").forEach(el => { el.classList.add("reveal"); io.observe(el); });
+$$(".panel,.proj,.cert,.quest").forEach(el => { el.classList.add("reveal"); io.observe(el); });
 
 // Contact form
 const form = $("#form"), status = $("#status");
