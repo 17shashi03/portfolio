@@ -84,3 +84,53 @@ dialog img{display:block;width:auto;max-width:100%;max-height:78vh;object-fit:co
  .burger{display:block}#menu{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);padding:16px 20px;border-bottom:1px solid var(--line)}#menu.open{display:flex}
  section{padding:60px 0}#skills,#education{clip-path:none;padding:70px 0}.t1,.t3{left:6px}.t2{right:6px}.bgtext{font-size:9rem}.ticker{margin-top:-16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* ===== Pac-Man layer ===== */
+:root{--pac:#ffd60a;--ghost:#ff3b3b;--maze:#2f3cff}
+[data-theme=light]{--pac:#c79500}
+.pixel,.role,.btn.start,.profile dt,.badge-xp,.tag{font-family:"Press Start 2P",Orbitron,monospace}
+.role{font-size:.72rem;line-height:1.6;background:var(--pac);color:#1a1400;box-shadow:0 0 18px color-mix(in srgb,var(--pac) 55%,transparent)}
+.slash{color:var(--pac);text-shadow:0 0 18px var(--pac)}
+h2{color:var(--pac);text-shadow:0 0 14px color-mix(in srgb,var(--pac) 55%,transparent)}
+h2::after{background:radial-gradient(circle,var(--pac) 3px,transparent 3.5px) 0 50%/16px 8px repeat-x;box-shadow:none;transform:none;height:8px}
+.btn.start{background:var(--pac);color:#1a1400;font-size:.7rem;animation:pulsey 1.6s ease-in-out infinite}
+@keyframes pulsey{50%{filter:drop-shadow(0 0 14px var(--pac))}}
+.ticker{background:var(--pac);color:#1a1400;border-color:var(--maze)}
+.track span::after{content:"\2022";opacity:1}
+.panel,.proj,.cert{border-top-color:var(--pac)}
+.panel:hover,.proj:hover,.cert:hover{border-color:var(--pac);box-shadow:0 0 0 1px var(--pac),0 0 26px -4px color-mix(in srgb,var(--pac) 55%,transparent)}
+.featured{border-color:var(--maze);box-shadow:0 0 0 1px var(--maze),0 0 28px -6px var(--maze)}
+.chips li{border-left-color:var(--pac)}
+.chip.on{background:var(--pac);border-color:var(--pac);color:#1a1400;box-shadow:0 0 14px color-mix(in srgb,var(--pac) 55%,transparent)}
+.stats dt{color:var(--pac);text-shadow:0 0 12px var(--pac)}
+.tag{font-size:.55rem;line-height:1.4}
+.cert b::before{content:"\1F3C6\00a0"}
+
+/* hero chase row: Pac-Man eats dots, ghosts chase */
+.pacrow{position:relative;height:40px;margin:6px 0 22px;max-width:520px;overflow:hidden;background:radial-gradient(circle,var(--pac) 3px,transparent 3.5px) 0 50%/24px 100% repeat-x}
+.pac,.ghost{position:absolute;top:3px;left:-44px;width:34px;height:34px;animation:run 7s linear infinite}
+.pac{border-radius:50%;background:var(--pac);animation:run 7s linear infinite,chomp .3s ease-in-out infinite alternate;box-shadow:0 0 14px var(--pac)}
+@keyframes chomp{from{clip-path:polygon(100% 74%,44% 48%,100% 21%,100% 0,0 0,0 100%,100% 100%)}to{clip-path:polygon(100% 56%,44% 48%,100% 44%,100% 0,0 0,0 100%,100% 100%)}}
+@keyframes run{to{left:100%}}
+.ghost{border-radius:17px 17px 0 0;clip-path:polygon(0 0,100% 0,100% 100%,83% 82%,66% 100%,50% 82%,33% 100%,16% 82%,0 100%);background:radial-gradient(circle at 70% 42%,#12206b 3px,#fff 4px,#fff 6px,transparent 7px),radial-gradient(circle at 30% 42%,#12206b 3px,#fff 4px,#fff 6px,transparent 7px),var(--ghost)}
+.g1{animation-delay:.9s}.g2{animation-delay:1.7s;background-color:#ff8ad8;background-image:radial-gradient(circle at 70% 42%,#12206b 3px,#fff 4px,#fff 6px,transparent 7px),radial-gradient(circle at 30% 42%,#12206b 3px,#fff 4px,#fff 6px,transparent 7px)}
+
+/* Player profile */
+.profile dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:start}
+.profile dt{font-size:.6rem;line-height:2;color:var(--pac)}.profile dd{margin:0}
+
+/* Quest log timeline */
+#quests{background:color-mix(in srgb,var(--surface) 60%,var(--bg));clip-path:polygon(0 36px,100% 0,100% calc(100% - 36px),0 100%);padding:130px 0}
+.timeline{list-style:none;margin:0 0 32px;padding:0 0 0 34px;border-left:4px dotted var(--pac)}
+.quest{position:relative;padding:0 0 30px}
+.quest::before{content:"";position:absolute;left:-45px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--pac);box-shadow:0 0 10px var(--pac)}
+.quest.now::before{width:24px;height:24px;left:-48px;animation:chomp .35s ease-in-out infinite alternate}
+.quest b{display:block;font:800 1.05rem Orbitron,sans-serif}.quest>span{color:var(--muted);font-size:.92rem}
+.quest.big{background:var(--surface);border:2px solid var(--maze);border-radius:var(--r);padding:24px;margin-bottom:30px;box-shadow:0 0 28px -8px var(--maze)}
+.quest.big::before{top:26px}
+.quest.big b{font-size:1.35rem;color:var(--pac)}
+.quest h4{margin:18px 0 8px;font:800 .8rem Orbitron,sans-serif;color:var(--accent);letter-spacing:.08em}
+.feat1{margin:0;padding-left:18px;font-size:.95rem}
+.badge-xp{display:inline-block;margin:0 0 10px;padding:6px 10px;font-size:.55rem;background:var(--maze);color:#fff;border-radius:3px}
+.side{max-width:520px}
+@media(max-width:860px){#quests{clip-path:none;padding:70px 0}.pacrow{max-width:100%}}
